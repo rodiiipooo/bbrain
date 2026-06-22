@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbrain"
+version = "0.1.0"
+description = "Business Brain — dynamic deductive questionnaire engine"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+bbrain = "bbrain.cli:main"
+
+[tool.setuptools]
+packages = ["bbrain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

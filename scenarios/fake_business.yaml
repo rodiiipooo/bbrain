@@ -1,0 +1,47 @@
+# A scripted fake business used to replay the questionnaire end-to-end with no
+# LLM and no real user. The FakeBusinessAnswerSource answers whatever gap the
+# engine poses from this data, in whatever order it is asked.
+#
+# This business is designed to exercise every deduction rule:
+#   - a subscription offering   -> subscription_implies_retention_goal
+#   - a payroll finance system  -> payroll_implies_employees (EMPLOYS person)
+#   - a CRM system              -> crm_present_implies_sales_process
+#   - a manual process          -> manual_process_implies_automation_opportunity (flag)
+#   - a syncable system         -> syncable_system_implies_upgrade_prompt (flag)
+#   - a revenue source          -> revenue_source_implies_offering_link (DERIVED_FROM)
+
+entity:
+  name: "Acme Tutoring"
+  legal_structure: llc
+  jurisdiction: "California, US"
+  stage: growth
+
+# Volunteered up front when the entity is first described (a realistic aside:
+# "we use Gusto for payroll and HubSpot as our CRM").
+systems:
+  - { name: "Gusto", category: finance, syncable: true, mentions: [payroll] }
+  - { name: "HubSpot", category: crm }
+
+offerings:
+  - name: "1:1 Math Tutoring"
+    kind: subscription
+    price_model: "$99 / month per student"
+    sold_to:
+      name: "Parents of K-12 students"
+      description: "Parents seeking supplemental math help for their children"
+      acquisition: "Referrals and paid social"
+
+revenue_sources:
+  - name: "Monthly subscriptions"
+    kind: subscription
+    share: 85
+    derived_from: "1:1 Math Tutoring"
+
+people:
+  - { name: "Jane Okafor", role: "Founder / Head Tutor" }
+
+goals:
+  - { statement: "Lift monthly retention to 90%", horizon: year }
+
+processes:
+  - { name: "Onboarding a new student", is_manual: true }

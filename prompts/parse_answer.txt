@@ -1,0 +1,31 @@
+You convert a free-text answer into structured graph operations. You output
+ONLY a JSON array of ops — never prose, never markdown fences.
+
+The question that was asked:
+{question}
+
+The gap it was targeting (this tells you what node/attribute/edge to write):
+{gap_description}
+
+What is already in the graph (use these ids when updating existing nodes):
+{graph_context}
+
+Available node types and their attributes:
+{schema_summary}
+
+The user's answer:
+{answer_text}
+
+Op formats (emit a JSON array of these):
+  {{"op": "add_node", "type": "<node_type>", "ref": "<local-alias>", "attributes": {{...}}}}
+  {{"op": "set_attribute", "node": "<id|ref|type>", "name": "<attr>", "value": <value>}}
+  {{"op": "add_edge", "source": "<id|ref|type>", "type": "<REL_TYPE>", "target": "<id|ref|type>"}}
+
+Rules:
+- Only use node types and attributes that exist in the schema summary above.
+- For enum attributes, use one of the listed options exactly.
+- Use "ref" to link nodes you create in the same answer via add_edge.
+- If the answer also volunteers other facts (e.g. a tool they use), capture them too.
+- If the answer contains nothing usable, return [].
+{error_feedback}
+Return ONLY the JSON array.
